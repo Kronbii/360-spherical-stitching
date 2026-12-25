@@ -117,7 +117,7 @@ K = [fx  0  cx]
 
 1. **EXIF-Based (Primary)**:
    - Extracts `EXIF FocalLengthIn35mmFilm` 
-   - Converts to pixel focal length: `fx = (focal_length_35mm / 36mm) * sensor_width_px`
+   - Converts to pixel focal length: `fx = (focal_length_35mm / 36mm) * max(width, height)`
    - Assumes square pixels: `fy = fx`
    - Principal point: `cx = width/2, cy = height/2`
 

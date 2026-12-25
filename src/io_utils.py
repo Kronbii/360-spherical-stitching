@@ -331,16 +331,17 @@ def load_images(image_infos: List[ImageInfo], max_width: Optional[int] = None) -
 
 def get_image_dimensions(image_path: Path) -> Tuple[int, int]:
     """
-    Get image dimensions without loading the full image.
-    
+    Get image dimensions as load_image returns them, with any EXIF rotation applied.
+
     Args:
         image_path: Path to the image file.
-        
+
     Returns:
         Tuple of (width, height).
     """
-    with Image.open(image_path) as img:
-        return img.size
+    # The size in the file header is the unrotated one: swapped for a portrait phone photo
+    height, width = load_image(image_path).shape[:2]
+    return width, height
 
 
 def save_image(image: np.ndarray, output_path: Path, quality: int = 95) -> None:

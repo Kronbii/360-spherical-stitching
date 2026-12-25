@@ -69,11 +69,20 @@ class TestEstimateFrom35mmEquivalent:
         exif_data = {'FocalLengthIn35mmFilm': 28}
         calib = estimate_from_35mm_equivalent(exif_data, 4000, 3000)
         
-        # fx_pixels = (f35 / 36.0) * image_width
+        # fx_pixels = (f35 / 36.0) * long side
         expected_fx = (28 / 36.0) * 4000
         assert calib is not None
         assert abs(calib.fx - expected_fx) < 0.01
-    
+
+    def test_portrait_has_same_focal_as_landscape(self):
+        """Test turning the camera upright does not change its focal length."""
+        exif_data = {'FocalLengthIn35mmFilm': 28}
+        landscape = estimate_from_35mm_equivalent(exif_data, 4000, 3000)
+        portrait = estimate_from_35mm_equivalent(exif_data, 3000, 4000)
+
+        assert portrait.fx == landscape.fx
+        assert (portrait.cx, portrait.cy) == (1500.0, 2000.0)
+
     def test_returns_none_on_missing(self):
         """Test returns None when tag missing."""
         exif_data = {}
