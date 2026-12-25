@@ -93,9 +93,10 @@ def estimate_from_35mm_equivalent(exif_data: dict, image_width: int, image_heigh
     """
     Estimate intrinsics from EXIF FocalLengthIn35mmFilm.
     
-    The 35mm equivalent focal length is relative to a 36mm sensor width.
-    fx_pixels = (f35 / 36.0) * image_width
-    
+    The 35mm equivalent focal length is relative to the 36mm long side of the film, which
+    is the image height for a portrait shot.
+    fx_pixels = (f35 / 36.0) * max(image_width, image_height)
+
     Args:
         exif_data: Dictionary with EXIF data.
         image_width: Image width in pixels.
@@ -114,9 +115,9 @@ def estimate_from_35mm_equivalent(exif_data: dict, image_width: int, image_heigh
     except (ValueError, TypeError):
         return None
     
-    # 35mm film has a width of 36mm
+    # 35mm film is 36mm along its long side
     # The 35mm equivalent focal length tells us the FOV relative to 35mm film
-    fx_pixels = (f35 / 36.0) * image_width
+    fx_pixels = (f35 / 36.0) * max(image_width, image_height)
     fy_pixels = fx_pixels  # Assume square pixels
     
     cx = image_width / 2.0
