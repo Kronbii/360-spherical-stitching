@@ -148,7 +148,7 @@ src/                one module per stage; src/pipeline.py runs them in order
 src/orientation.py  pair selection, focal search, rotation averaging, bundle adjustment
 src/viewer/         the Three.js viewer template
 scripts/            compare_orientation.py scores runs; make_v2_media.py draws the simulation figures
-tests/              pytest suite (287 tests)
+tests/              pytest suite (289 tests)
 docs/               the demo site at 360.ramikronbi.com, and the README's images
 showcase/           sample panorama and capture video
 TECHNICAL.md        the method

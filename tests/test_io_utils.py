@@ -10,6 +10,7 @@ from unittest.mock import patch, MagicMock
 import cv2
 import numpy as np
 import pytest
+from PIL import Image
 
 from src.io_utils import (
     IMAGE_EXTENSIONS,
@@ -201,6 +202,16 @@ class TestGetImageDimensions:
         img = cv2.imread(str(files[0]))
         assert width == img.shape[1]
         assert height == img.shape[0]
+
+    def test_applies_exif_rotation(self, temp_dir):
+        """Test a portrait photo stored sideways reports the size it loads at."""
+        exif = Image.Exif()
+        exif[0x0112] = 6  # Orientation: rotate 90 degrees clockwise to display
+        path = temp_dir / "portrait.jpg"
+        Image.fromarray(np.zeros((300, 400, 3), dtype=np.uint8)).save(path, exif=exif)
+
+        assert load_image(path).shape[:2] == (400, 300)
+        assert get_image_dimensions(path) == (300, 400)
 
 
 class TestSaveImage:
